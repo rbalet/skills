@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "rbalet-skills",
+      "name": "raphael-balet",
       "source": {
         "source": "local",
-        "path": "./plugins/rbalet-skills"
+        "path": "./plugins/raphael-balet"
       },
       "policy": {
         "installation": "AVAILABLE",

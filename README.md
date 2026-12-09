@@ -1,4 +1,4 @@
-# Raphaël Balet’s Skills
+# raphael-balet
 
 A Codex plugin for Git and GitHub workflows.
 
@@ -6,7 +6,7 @@ A Codex plugin for Git and GitHub workflows.
 
 ```sh
 codex plugin marketplace add rbalet/skills
-codex plugin add rbalet-skills@rbalet
+codex plugin add raphael-balet@rbalet
 ```
 
 Start a new Codex chat to use the skills.
