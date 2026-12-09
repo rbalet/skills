@@ -1,0 +1,4 @@
+interface:
+  display_name: "Report Issue"
+  short_description: "Draft clear GitHub issues from notes and evidence"
+  default_prompt: "Use $report-issue to turn these notes into a concise GitHub issue in my voice."

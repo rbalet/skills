@@ -1,0 +1,20 @@
+{
+  "name": "rbalet",
+  "interface": {
+    "displayName": "Raphaël Balet"
+  },
+  "plugins": [
+    {
+      "name": "rbalet-skills",
+      "source": {
+        "source": "local",
+        "path": "./plugins/rbalet-skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

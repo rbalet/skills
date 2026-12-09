@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ready to be merged"
+  short_description: "Review merge readiness with change-specific skills"
+  default_prompt: "Use $ready-to-be-merged to check whether this branch is ready to merge."
