@@ -1,6 +1,6 @@
 ---
 name: ready-to-be-merged
-description: Assess whether a branch or pull request is ready to merge. Route documentation through Humanizer, UI/UX through Impeccable, and logic through grill-me, then report blockers and verification evidence. Use for merge-readiness checks and requests to make an existing change ready for merge. With --comment, publish an AI-assisted GitHub review.
+description: Assess whether a branch or pull request is ready to merge. Distinguish blockers from optional follow-ups and recommend whether to split the PR. Use for merge-readiness checks and requests to make an existing change ready for merge. With --comment, publish an AI-assisted GitHub review.
 ---
 
 # Ready to be merged
@@ -25,6 +25,24 @@ suffices. Committing, pushing, and merging require their own authorization.
 - Inspect current PR checks, mergeability, and required reviews when accessible.
   Associate CI evidence with the reviewed SHA. Missing results are unverified,
   not passing. Keep local readiness distinct from remote merge eligibility.
+
+## Assess scope and whether to split
+
+Establish the intended outcome from the user's request, PR description, and
+linked issue or spec. Review the entire diff. A regression the PR introduces or
+worsens can block the merge even outside the stated goal. So can an unmet
+requirement that applies to this change.
+
+Treat suggestions from any review that would expand the scope as **non-blocking
+follow-ups**. Explain the benefit of each proposal, such as fixing an unrelated
+pre-existing issue. These suggestions never count as errors or affect the verdict.
+A general request to make the PR mergeable does not authorize implementing them.
+
+Always recommend **keep together** or **split** and briefly explain why. Look for
+changes that reviewers could assess, test, or revert independently. Keep each
+behavior with its tests and required docs. Size alone is a weak reason to split.
+When splitting would help, name what stays in this PR, what moves to each
+smaller PR, and any merge order. The recommendation itself is non-blocking.
 
 ## Route by what changed
 
@@ -68,15 +86,17 @@ Lead with one verdict:
 
 - **Ready to merge:** applicable reviews and required checks passed for the
   reviewed version, with no unresolved blockers and confirmed merge eligibility.
-- **Not ready:** a concrete defect, conflict, failed requirement, or unresolved
-  behavior decision blocks the merge.
+- **Not ready:** a defect introduced or worsened by the change, a conflict,
+  a failed requirement, or an unresolved decision essential to the change
+  blocks the merge.
 - **Cannot verify yet:** required evidence or review coverage is unavailable,
   without a confirmed blocker. State what is needed to finish.
 
 Name the reviewed branch/PR and revision. List actionable blockers with file/line
-links, user impact, and the smallest next step. Summarize the selected skills and
-checks actually completed. Keep optional wording or visual polish separate from
-merge blockers. End with remaining verification gaps and material risks.
+links, user impact, and the smallest next step. Give the split recommendation
+and list optional follow-ups, including wording or visual polish, separately
+from blockers. Summarize the selected skills and checks actually completed.
+End with remaining verification gaps and material risks.
 
 ## Publish with `--comment`
 
@@ -89,9 +109,10 @@ or ambiguous, report the assessment in chat and ask for the PR URL.
   Publish only findings and evidence that apply to the PR.
 - Submit one GitHub pull request review with the `COMMENT` event, anchored to
   the reviewed head SHA. Start the body with **AI-assisted review using Codex.**
-  Include the verdict and checks, even when there are no findings. Attach each
-  new, verified finding inline on the relevant diff line. Put findings without
-  a valid diff line in the review body.
+  Include the verdict, checks, and split recommendation even when there are no
+  findings. Keep optional follow-ups in a separate, clearly non-blocking section
+  of the review body. Attach each new, verified blocker inline on the relevant
+  diff line. Put blockers without a valid diff line in the review body.
 - Check existing reviews and threads to avoid duplicate findings. If an
   equivalent review already exists for this SHA, return its link. If submission
   times out, check GitHub before retrying. Return the published review link in
