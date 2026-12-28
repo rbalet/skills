@@ -15,7 +15,6 @@ Start a new Codex chat to use the skills.
 | --- | --- |
 | `$fix-merge-conflicts` | Resolve Git conflicts and verify the combined changes. |
 | `$report-issue` | Draft a GitHub issue with a title, reproduction steps, and a concrete request. |
-| `$pr` | Draft a pull request title and body with evidence and merge risks. |
 | `$ready-to-be-merged` | Review a branch or pull request and identify merge blockers. |
 
 Issue drafting can use the separately installed `i-have-adhd` and `humanizer` skills.

@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "raphael-balet",
   "version": "0.1.0",
-  "description": "Resolve Git conflicts, draft GitHub issues and pull requests, and review merge readiness.",
+  "description": "Resolve Git conflicts, draft GitHub issues, and review merge readiness.",
   "author": {
     "name": "Raphaël Balet"
   },
@@ -11,7 +11,7 @@
     "com.openai": {
       "interface": {
         "displayName": "raphael-balet",
-        "shortDescription": "Git conflict resolution, GitHub drafts, and merge reviews",
+        "shortDescription": "Git conflict resolution, GitHub issue drafts, and merge reviews",
         "developerName": "Raphaël Balet",
         "category": "Developer Tools"
       }
