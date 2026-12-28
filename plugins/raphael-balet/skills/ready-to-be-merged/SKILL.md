@@ -26,6 +26,14 @@ the result. Committing, pushing, and merging each need separate authorization.
   isolation and compare with the base when practical.
 - For a PR, check conflicts, required reviews, and CI for the reviewed SHA
   when accessible. Distinguish code readiness from GitHub merge eligibility.
+- Check the PR description against repository requirements and the diff.
+  Flag missing required details or misleading claims.
+- Read all pages of reviews, unresolved threads, replies, and general comments,
+  including edited bot summaries. Verify concerns against the reviewed SHA.
+  Classify feedback as outstanding, addressed, or informational. Apply the
+  same blocker criteria to everyone.
+- Treat open threads as merge gates only when repository rules require it.
+  Resolve each thread once you verify the PR head fixes its concern.
 - Use `humanizer` for prose and `impeccable` for UI when requested or when they
   would resolve a concrete concern. A missing optional skill has no bearing
   on the verdict.
@@ -39,8 +47,8 @@ Lead with the verdict and identify the branch or PR and revision reviewed.
 
 - **Ready to merge** when the evidence supports merging and required checks
   have passed. Qualify a local verdict if remote eligibility is unknown.
-  If only CI or approval is pending, say **Code looks ready, merge pending**
-  and name what must clear.
+  If only CI, approval, or required thread resolution remains, say
+  **Code looks ready, merge pending** and name what must clear.
 - **Not ready** for a defect the change introduces or worsens with a clear
   impact, a merge conflict, or a confirmed failure to meet a requirement.
 - **Cannot verify yet** when essential evidence is missing and no blocker is
