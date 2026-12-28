@@ -26,6 +26,18 @@ Start a new Codex chat after installation.
 | [`$report-issue`](plugins/raphael-balet/skills/report-issue/SKILL.md) | Draft a GitHub issue with a title, reproduction steps, and a concrete request. |
 | [`$pr-review`](plugins/raphael-balet/skills/pr-review/SKILL.md) | Review a branch or pull request, run targeted regression tests, and check proposed fixes for side effects before reporting blockers. |
 
+## Skill options
+
+Only `$pr-review` accepts flags. Use these prompts in Codex with a PR URL, or omit the URL if the current branch has exactly one open PR.
+
+| Prompt | What happens |
+| --- | --- |
+| `$pr-review <PR URL>` | Returns the review in chat unless you explicitly ask to publish it. |
+| `$pr-review --comment <PR URL>` | Posts a GitHub review. Requests changes for confirmed blockers, otherwise leaves a comment. |
+| `$pr-review --approve <PR URL>` | Includes `--comment` and automatically approves without another prompt when the PR is ready or only required approvals remain. |
+
+With either flag, confirmed blockers trigger **Request changes**. Pending required CI, unresolved threads, or incomplete verification lead to a comment when there’s no confirmed blocker. Neither flag merges the PR.
+
 ## External skills
 
 Install external skills separately. `$fix-merge-conflicts` needs none.
