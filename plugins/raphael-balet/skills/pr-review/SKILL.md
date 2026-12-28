@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Assess whether a branch or pull request is ready to merge, or address merge blockers when asked. Use --comment to publish a GitHub review.
+description: Assess whether a branch or pull request is ready to merge, or address merge blockers when asked. Use --comment to publish a GitHub review or --approve to automatically approve a ready PR.
 ---
 
 # PR Review
@@ -95,23 +95,31 @@ suggestions only when useful and label them non-blocking.
 
 ## Publish on GitHub
 
-Post only for `--comment` or an explicit request to publish. Use the supplied PR
-or the current branch's unique open PR. If unclear, give the review in chat and
+Post only when the user invokes `--comment`, `--approve`, or explicitly asks
+to publish. `--approve` includes `--comment` and authorizes automatic approval
+without another prompt. It never authorizes merging. Use the supplied PR or
+the current branch's unique open PR. If unclear, give the review in chat and
 ask for the URL.
 
-Recheck the PR head before posting. If it moved, review the new changes and
-refresh affected checks. Choose the GitHub review event by verdict, even
-when invoked with `--comment`.
+Recheck the PR head before posting. If it moved, review the new changes,
+refresh affected checks, and reassess the verdict. Choose one event for
+the reviewed SHA.
 
-- **Not ready** with a confirmed blocker → **Request changes** (`REQUEST_CHANGES`).
-- All other verdicts → **Comment** (`COMMENT`). Never approve automatically.
+- **Not ready** with a confirmed blocker → **Request changes** (`REQUEST_CHANGES`),
+  even with `--approve`.
+- With `--approve` → **Approve** (`APPROVE`) for **Ready to merge**, or for
+  **Code looks ready, merge pending** when only required approvals remain.
+- Otherwise → **Comment** (`COMMENT`), including when required CI or thread
+  resolution is pending or the verdict is **Cannot verify yet**.
 
-Check existing threads and reviews for duplicates. Reuse an equivalent review
-link only if the SHA and review state match. A prior comment does not count
-as a request for changes. Reference existing findings instead of reposting them.
+Check existing threads and reviews for duplicates. Reuse only an equivalent,
+still-active review by the same account on the same SHA with the intended
+state. A prior comment cannot substitute for approval or a request for changes.
+Reference existing findings instead of reposting them.
 
-Submit one review on the reviewed SHA. If GitHub rejects a request for
-changes, report the error in chat without falling back to a comment.
+Submit one review on the reviewed SHA. If GitHub rejects the selected event,
+report the error in chat without switching events.
+
 Begin with **AI-assisted review.** Include the verdict and relevant
 checks for that SHA only. Place new verified blockers inline where the diff
 permits. Keep other findings in the body and label optional suggestions
