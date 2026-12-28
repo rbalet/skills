@@ -2,7 +2,7 @@
 
 **Three Git and GitHub workflows for Codex.**
 
-Report a GitHub issue and open a linked PR for a simple fix, resolve conflicts without losing local edits, or check whether a pull request is ready to merge.
+Report a GitHub issue and review a proposed fix, resolve conflicts without losing local edits, or check whether a pull request is ready to merge.
 
 ```text
         REPORT                  RESOLVE                 REVIEW
@@ -42,7 +42,9 @@ Start a new Codex chat after installation.
 
 `$report-issue` finds or files the issue, then checks whether the fix is clear, low risk, and easy to verify. You can also give it an existing issue URL.
 
-For a simple fix, it creates a branch, makes and verifies the change, pushes it, and opens a linked PR. You get both URLs. For a complete fix targeting the default branch, [GitHub closes the issue on merge](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue). The skill never merges the PR.
+For a simple fix, Codex shows the issue link, proposed change, and verification plan. **It waits for your confirmation before starting the PR.** If you decline, the issue stays open and your checkout stays untouched.
+
+Once you confirm, Codex creates a branch, implements and verifies the fix, pushes it, and opens a linked PR. You get both URLs. For a complete fix targeting the default branch, [GitHub closes the issue on merge](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue). The skill never merges the PR.
 
 If the fix needs a design decision, checks fail, or access is missing, you get the issue or draft and a short explanation.
 

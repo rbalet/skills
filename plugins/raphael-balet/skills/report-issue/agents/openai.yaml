@@ -1,4 +1,4 @@
 interface:
   display_name: "Report Issue"
-  short_description: "Report GitHub issues and open PRs for simple fixes"
-  default_prompt: "Use $report-issue to report this problem and open a linked PR if the fix is simple and verified."
+  short_description: "Report GitHub issues and propose PRs for simple fixes"
+  default_prompt: "Use $report-issue to report this problem. If the fix is simple, ask me before starting a linked PR."

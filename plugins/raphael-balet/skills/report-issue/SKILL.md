@@ -1,6 +1,6 @@
 ---
 name: report-issue
-description: Reports GitHub issues and opens linked pull requests for simple, verified fixes. Use when asked to report a bug, request a feature, propose a documentation change, or draft or revise an issue.
+description: Reports GitHub issues and asks for confirmation before implementing simple fixes in linked pull requests. Use when asked to report a bug, request a feature, propose a documentation change, or draft or revise an issue.
 ---
 
 # Report Issue
@@ -8,8 +8,8 @@ description: Reports GitHub issues and opens linked pull requests for simple, ve
 ## Overview
 
 File or reuse the issue, then assess the work needed to resolve it. When the
-fix is clear, low risk, and testable, try to implement it and open a linked
-pull request in the same run.
+fix is clear, low risk, and testable, ask the user to confirm the proposed
+fix before starting work on a linked pull request.
 
 ## When to Use
 
@@ -17,7 +17,7 @@ pull request in the same run.
 | --- | --- |
 | Draft, revise, or save the text only | Deliver the Markdown without publishing or changing the implementation, even when given an issue URL. |
 | File the issue only, or no PR | Stop after finding or filing the issue. |
-| `$report-issue` with a new report or an existing issue, or a request to report a problem on GitHub | Find or file the issue and attempt a linked PR for a simple fix. No extra flag is needed. |
+| Report a problem on GitHub or supply an existing issue to `$report-issue` | Find or file the issue and offer a linked PR if the fix is simple. |
 
 ## Process
 
@@ -94,7 +94,7 @@ for an existing fix or open PR. If already fixed, return the issue URL and
 evidence. If a PR covers the issue, verify its link and return both URLs.
 Report any missing association without opening a duplicate PR.
 
-Proceed automatically when all three checks pass.
+Offer a PR only when all three checks pass.
 
 | Check | Evidence |
 | --- | --- |
@@ -108,7 +108,18 @@ request to change who can access a project needs a policy decision.
 If a check fails or scope grows, stop implementation and return the issue URL
 with the specific uncertainty or risk.
 
-### 5. Implement and link the fix
+### 5. Ask for confirmation
+
+Share the issue URL, proposed fix, and how you’ll verify it. Ask the user
+directly in chat, for example, “Should I fix the broken link, verify the
+destination, and open a linked PR against `main`?”
+
+Wait for an explicit yes to this proposal before creating a branch or worktree,
+editing files, committing, pushing, or opening a PR. Filing the issue or
+invoking `$report-issue` alone does not grant approval. If the user declines,
+leave the issue as filed and stop.
+
+### 6. Implement and link the confirmed fix
 
 1. Work on a dedicated branch from the intended base, using a clean worktree
    when needed. Preserve unrelated edits. For bugs, demonstrate the failure
@@ -152,4 +163,5 @@ with the specific uncertainty or risk.
 - [ ] Code, logs, versions, and URLs match their sources.
 - [ ] The issue contains no placeholders, drafting notes, HTML comments, or `prettier-ignore` directives.
 - [ ] For a live report, the issue URL is verified and the reason for any skipped PR is clear.
+- [ ] For any implementation work, the user confirmed the proposed fix and linked PR before work began.
 - [ ] A new PR contains only the verified fix and references the correct issue. Any unverified link is disclosed.
