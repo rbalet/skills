@@ -14,15 +14,24 @@ the result. Committing, pushing, and merging each need separate authorization.
 - Identify the target and base from the request, PR, or repository. Review the
   full diff from the merge base against the stated goal and applicable project
   requirements. Keep local edits separate from the PR head.
-- Trace changed behavior through relevant callers and tests. Run applicable
-  repository checks and choose additional verification to match the risk.
-  For a PR, check conflicts, required reviews, and CI for the reviewed SHA
+- For logic or behavior changes, use `mattpocock-skills:code-review` for
+  independent, parallel Standards and Spec reviews. Pass the exact diff,
+  resolved base, and originating issue or spec. If no spec is available,
+  check the stated goal directly and note any gaps. Keep the review scope,
+  questions, and final verdict governed by `ready-to-be-merged`. Code smells
+  alone are non-blocking.
+- Run applicable repository checks. Trace changed behavior through callers
+  and run targeted regression tests for both the changed paths and existing
+  behavior at risk. Where coverage is missing, test plausible failures in
+  isolation and compare with the base when practical.
+- For a PR, check conflicts, required reviews, and CI for the reviewed SHA
   when accessible. Distinguish code readiness from GitHub merge eligibility.
-- Use a specialist review when requested or when it would resolve a concrete
-  concern. Options include `humanizer` for prose, `impeccable` for UI, and
-  `grilling` for open design decisions. A missing optional skill has no bearing
-  on the verdict. Ask only when the answer could change the verdict or fix
-  and the available evidence cannot settle it.
+- Use `humanizer` for prose and `impeccable` for UI when requested or when they
+  would resolve a concrete concern. A missing optional skill has no bearing
+  on the verdict.
+- Use `mattpocock-skills:grilling` only for unresolved design decisions.
+  Ask only about decisions that could change the verdict or fix and that
+  the available evidence cannot settle.
 
 ## Give a concise verdict
 

@@ -18,4 +18,6 @@ Start a new Codex chat to use the skills.
 | `$pr` | Draft a pull request title and body with evidence and merge risks. |
 | `$ready-to-be-merged` | Review a branch or pull request and identify merge blockers. |
 
-Issue drafting can use the separately installed `i-have-adhd` and `humanizer` skills. Merge reviews can use `humanizer` for prose, `impeccable` for UI, and `grilling` for open design decisions when needed.
+Issue drafting can use the separately installed `i-have-adhd` and `humanizer` skills.
+
+Merge reviews use `mattpocock-skills:code-review` and targeted regression tests for logic changes. They can also use `humanizer` for prose, `impeccable` for UI, and `mattpocock-skills:grilling` only for unresolved design decisions.
