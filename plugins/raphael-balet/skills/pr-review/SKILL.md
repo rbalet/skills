@@ -23,22 +23,58 @@ Committing, pushing, and merging each require separate authorization.
 
 ### 1. Identify the revision
 
-Resolve the target, base, and goal from the request, PR, and repository.
-Review the full diff from the merge base against the goal and project
-requirements. Keep local edits separate from the PR head.
+Resolve the target and base. From the request, issue, PR, and repository,
+identify the intended outcome, supported workflows at risk, and explicit
+exclusions. Keep local edits separate from the PR head.
+
+Review the full diff from the merge base. For repeat reviews, reuse verified
+coverage if the base branch SHA, merge base, and scope are unchanged and the
+previously reviewed head is an ancestor of the current head. In that case,
+focus all reviewers on changes since that head, affected consumers, and open
+findings. Fall back to a full review when uncertain or explicitly requested.
 
 For logic or behavior changes, use `mattpocock-skills:code-review` for independent,
-parallel Standards and Spec reviews. Supply the exact diff, resolved base,
-and originating issue or spec. If the spec is missing, check the stated goal
-directly and note any gaps. This skill governs scope, questions, and verdict.
+parallel Standards and Spec reviews. Assign a third independent reviewer to
+find regressions outside the diff. Have them follow changed data into unchanged
+code and report which consumers they checked, concrete failures, and coverage
+gaps. Give all three reviewers the exact diff, resolved base, originating
+issue or spec, and the scope check below. If the spec is missing, check the
+stated goal directly and note any gaps. This skill governs scope, questions,
+and verdict.
+
+#### Check for scope drift
+
+Before investigating another edge case, proposing a fix, or repeating a
+review, ask yourself **What could break, for whom, and how does the PR cause
+or worsen it?** Apply this check to reviewer and bot suggestions too.
+
+- Continue for a project requirement or a concrete risk to a supported
+  workflow, including rare inputs and newly exposed failures in unchanged
+  code. Investigate credible security or data loss risks even from invalid input.
+- If the link is unclear, check the relevant contract or caller. Stop that
+  investigation if no concrete risk remains. Treat optional hardening for
+  unsupported configurations, unrelated cleanup, and extra features as
+  **non-blocking**. Mention useful follow-ups once. Exclude them from `--fix`
+  and the merge decision.
+- Finish once required checks, known failures, and affected workflows are
+  accounted for. Reopen settled findings only on relevant changes or new evidence.
 
 ### 2. Test the change and check the PR
 
-Run applicable repository checks. Trace changed behavior through callers and
-test both the changed paths and existing behavior at risk. On repeat reviews,
-replay earlier failures and verify the behavior each fix needed to preserve.
-For coverage gaps, test plausible failures in isolation and compare with the
-base when practical.
+Run applicable repository checks on the current revision. On a full review,
+test the affected workflow end to end. For persisted data, save, reload, edit
+again, and verify the second save. Test plausible failures in isolation and
+compare with the base when practical.
+
+On repeat reviews, replay earlier failures and check the behavior each fix
+must preserve. When reusing prior coverage, limit new exploration to risks
+raised by the changes or new evidence.
+
+When a change expands accepted values, trace each newly supported form through
+conversion and storage to every consumer in the repository. Check literal
+comparisons, selectors, and other implicit contracts for reserved values.
+For each special meaning, test a collision and a valid neighboring value
+through the next operation that could overwrite or delete data.
 
 For a PR, check the following when accessible.
 
@@ -83,8 +119,9 @@ unpublished fixes and their check results separately in chat.
 
 ### 4. Assess a split if scope grows
 
-If fixes keep exposing new changes or the combined fix is too large to verify
-in one session, stop expanding it. Assess the split in chat.
+If a fix uncovers another issue, repeat the scope check before expanding the
+patch. If confirmed blockers keep expanding the work or the combined fix is
+too large to verify in one session, stop expanding it and assess a split in chat.
 
 - Use `mattpocock-skills:wayfinder` for this decision only. Identify the smallest
   change that meets the goal, what can ship separately, and any open decisions.
@@ -165,6 +202,6 @@ Treat an explicit request to post as `--comment`. The `--approve` flag includes
 ## Verification
 
 - [ ] The verdict names the reviewed revision, checks run, and any missing evidence.
-- [ ] Each blocker has a concrete impact and a safe next step.
+- [ ] Each blocker names a violated requirement or a regression, its impact, and a safe next step.
 - [ ] After fixes, report rerun checks, failures, and any remaining blockers.
 - [ ] For publication, the review link confirms the intended event and SHA, or the error or uncertainty is explicit.
