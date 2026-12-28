@@ -2,14 +2,14 @@
 
 **Three Git and GitHub workflows for Codex.**
 
-Turn notes into a GitHub issue, resolve conflicts without losing local edits, or check whether a pull request is ready to merge.
+Report a GitHub issue and open a linked PR for a simple fix, resolve conflicts without losing local edits, or check whether a pull request is ready to merge.
 
 ```text
         REPORT                  RESOLVE                 REVIEW
   ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
   │  Notes + logs   │     │   Both sides    │     │  Diff + tests   │
   │        ↓        │     │        ↓        │     │        ↓        │
-  │   Issue draft   │     │   Staged fix    │     │  Merge verdict  │
+  │  Issue (+ PR)   │     │   Staged fix    │     │  Merge verdict  │
   └─────────────────┘     └─────────────────┘     └─────────────────┘
      $report-issue       $fix-merge-conflicts         $pr-review
 ```
@@ -18,7 +18,7 @@ Turn notes into a GitHub issue, resolve conflicts without losing local edits, or
 
 | What you need | Skill | Example prompt |
 | --- | --- | --- |
-| Write up a bug or feature request | [`$report-issue`][issue] | `$report-issue Draft a bug report from the steps and logs above.` |
+| Report a problem | [`$report-issue`][issue] | `$report-issue The installation guide links to a missing page. The new page is docs/setup.md.` |
 | Resolve a Git conflict | [`$fix-merge-conflicts`][conflicts] | `$fix-merge-conflicts Resolve this rebase and leave the fixes staged.` |
 | Decide whether to merge | [`$pr-review`][review] | `$pr-review Is this branch ready to merge into main?` |
 
@@ -37,6 +37,16 @@ codex plugin add mattpocock-skills@mattpocock
 ```
 
 Start a new Codex chat after installation.
+
+## Issue reports and linked PRs
+
+`$report-issue` finds or files the issue, then checks whether the fix is clear, low risk, and easy to verify. You can also give it an existing issue URL.
+
+For a simple fix, it creates a branch, makes and verifies the change, pushes it, and opens a linked PR. You get both URLs. For a complete fix targeting the default branch, [GitHub closes the issue on merge](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue). The skill never merges the PR.
+
+If the fix needs a design decision, checks fail, or access is missing, you get the issue or draft and a short explanation.
+
+Ask for **a draft only** to keep the report local, or **the issue only** to file it without attempting a PR.
 
 ## PR review options
 
@@ -67,7 +77,7 @@ A confirmed blocker takes precedence. Only threads that the repository requires 
 
 Each skill follows [Addy Osmani’s skill structure](https://github.com/addyosmani/agent-skills/blob/main/docs/skill-anatomy.md). It explains when to use it, walks through the task, flags common mistakes, and ends with a verification checklist.
 
-- [**Report Issue**][issue] uses the [issue template][template] to separate observations from suspected causes. You get a Markdown draft to review before publishing.
+- [**Report Issue**][issue] uses the [issue template][template] to separate observations from suspected causes and checks for existing issues and PRs before creating new ones.
 - [**Fix Merge Conflicts**][conflicts] compares the base and both changes, checks the combined behavior, and stages only the resolutions. Continuing the Git operation depends on what you requested.
 - [**PR Review**][review] checks the diff, tests proposed fixes for regressions, and distinguishes code readiness from GitHub merge requirements.
 
