@@ -71,10 +71,18 @@ or the current branch's unique open PR. If unclear, give the review in chat and
 ask for the URL.
 
 Recheck the PR head before posting. If it moved, review the new changes and
-refresh affected checks. Check existing threads and reviews for duplicates.
-Reuse an equivalent review link for the same SHA.
+refresh affected checks. Choose the GitHub review event by verdict, even
+when invoked with `--comment`.
 
-Submit one `COMMENT` review on the reviewed SHA.
+- **Not ready** with a confirmed blocker → **Request changes** (`REQUEST_CHANGES`).
+- All other verdicts → **Comment** (`COMMENT`). Never approve automatically.
+
+Check existing threads and reviews for duplicates. Reuse an equivalent review
+link only if the SHA and review state match. A prior comment does not count
+as a request for changes. Reference existing findings instead of reposting them.
+
+Submit one review on the reviewed SHA. If GitHub rejects a request for
+changes, report the error in chat without falling back to a comment.
 Begin with **AI-assisted review.** Include the verdict and relevant
 checks for that SHA only. Place new verified blockers inline where the diff
 permits. Keep other findings in the body and label optional suggestions
