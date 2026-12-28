@@ -44,9 +44,14 @@ Start a new Codex chat after installation.
 
 ```text
 $pr-review <PR URL>
+$pr-review --fix <PR URL>
 $pr-review --comment <PR URL>
 $pr-review --approve <PR URL>
 ```
+
+`--fix` applies local fixes for confirmed blockers and reruns the relevant checks and regression tests. It leaves the working tree unchanged if there are no blockers. Committing, pushing, and merging each require separate authorization.
+
+You can combine `--fix` with either publishing flag. The GitHub review reflects the PR head. Local fixes are reported separately in chat.
 
 | Review result | `--comment` | `--approve` |
 | --- | --- | --- |
@@ -56,7 +61,7 @@ $pr-review --approve <PR URL>
 | Only required approvals pending | Comment | Approve |
 | Ready to merge | Comment | Approve |
 
-A confirmed blocker takes precedence. Only threads that the repository requires you to resolve can hold up a merge. `--approve` authorizes approval without another prompt. Neither flag merges the PR.
+A confirmed blocker takes precedence. Only threads that the repository requires you to resolve can hold up a merge. `--approve` authorizes approval without another prompt.
 
 ## How the skills work
 

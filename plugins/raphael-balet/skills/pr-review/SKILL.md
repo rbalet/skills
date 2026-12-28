@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Assesses whether a branch or pull request is ready to merge. Use when asked to review a PR, recheck PR fixes, address merge blockers, or publish a GitHub review with --comment or --approve.
+description: Review a branch or PR for merge readiness. Use --fix to fix confirmed blockers and rerun checks, --comment to publish a GitHub review, or --approve to approve a ready PR.
 ---
 
 # PR Review
@@ -13,7 +13,7 @@ change from pending GitHub requirements and gaps in the evidence.
 ## When to Use
 
 - **“Is this ready to merge?”** Review in chat. Preserve the checkout and index.
-- **“Make this mergeable.”** Fix only confirmed blockers and recheck the result.
+- **`--fix` or “Make this mergeable.”** Fix confirmed blockers locally and rerun checks.
 - **“Post the review.”** Use the [publishing rules](#6-publish-on-github) for
   explicit requests, `--comment`, or `--approve`.
 
@@ -65,9 +65,21 @@ both the failing case and the supported cases at risk. Check overlapping
 fixes together.
 
 If a fix breaks another case, refine it and check again. Test the failing and
-preserved cases in isolation when practical. After an authorized edit, rerun
-those tests against the actual change. Keep risks introduced by a proposed
-fix separate from defects in the reviewed revision.
+preserved cases in isolation when practical. Keep risks introduced by a
+proposed fix separate from defects in the reviewed revision.
+
+With `--fix` or an explicit fix request, fix only confirmed blockers. Make
+the smallest safe edits against the reviewed revision and preserve unrelated
+work. If there are no confirmed blockers, leave the checkout unchanged.
+
+After editing, rerun the applicable repository checks and targeted regression
+tests for the original failures and supported cases at risk. Reassess the
+result and report what changed, which checks passed, failed or could not run,
+and any remaining blockers.
+
+`--fix` alone keeps the review in chat. When combined with `--comment` or
+`--approve`, base the GitHub verdict solely on the reviewed PR head. Report
+unpublished fixes and their check results separately in chat.
 
 ### 4. Assess a split if scope grows
 
@@ -146,7 +158,7 @@ Treat an explicit request to post as `--comment`. The `--approve` flag includes
 
 ## Red Flags
 
-- Test results come from local edits or a different SHA.
+- The PR verdict relies on tests of local edits or a different SHA.
 - A blocker describes a flaw in a proposed fix that the PR does not contain.
 - An optional thread is the only reason given for withholding a ready verdict.
 
@@ -154,5 +166,5 @@ Treat an explicit request to post as `--comment`. The `--approve` flag includes
 
 - [ ] The verdict names the reviewed revision, checks run, and any missing evidence.
 - [ ] Each blocker has a concrete impact and a safe next step.
-- [ ] Any authorized fixes passed the relevant regression checks or failures are reported.
+- [ ] After fixes, report rerun checks, failures, and any remaining blockers.
 - [ ] For publication, the review link confirms the intended event and SHA, or the error or uncertainty is explicit.
