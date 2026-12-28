@@ -6,6 +6,7 @@
   "plugins": [
     {
       "name": "raphael-balet",
+      "description": "Draft GitHub issues, resolve Git conflicts, and review pull requests for merge readiness.",
       "source": {
         "source": "local",
         "path": "./plugins/raphael-balet"

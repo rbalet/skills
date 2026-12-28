@@ -1,4 +1,4 @@
 interface:
   display_name: "PR Review"
-  short_description: "Check merge readiness and flag concrete blockers"
-  default_prompt: "Use $pr-review to check whether this branch is ready to merge."
+  short_description: "Check a branch or PR for regressions and merge blockers"
+  default_prompt: "Use $pr-review to check whether this branch is ready to merge and report any blockers in chat."

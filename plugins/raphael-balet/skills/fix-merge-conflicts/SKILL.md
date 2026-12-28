@@ -1,41 +1,120 @@
 ---
 name: fix-merge-conflicts
-description: Resolve Git merge, rebase, cherry-pick, and stash-apply conflicts while preserving intended changes and unrelated local work. Use when asked to fix conflicts in a checkout or pull request.
+description: Resolves Git conflicts while preserving both sides’ intent and unrelated work. Use when asked to fix merge, rebase, cherry-pick, or stash-apply conflicts in a checkout or pull request.
 ---
 
 # Fix Merge Conflicts
 
-Resolve the behavior behind each conflict, then verify the combined result. Keep the change limited to conflict resolution and the integration fixes it requires.
+## Overview
 
-## Establish the operation
+Reconcile the behavior each side needs, then verify it in the combined code.
+Limit edits to the conflicts and the integration fixes they require.
 
-- Read applicable repository instructions. Record the checkout path, branch or detached HEAD, commit, operation in progress, and staged, unstaged, and untracked changes before editing. Use `git status`, `git diff`, `git diff --cached`, and `git ls-files -u` to distinguish unresolved paths from already staged merge results and unrelated work.
-- Inspect operation metadata through `git rev-parse --git-path`; linked worktrees may have a `.git` file rather than a directory. Identify the actual commits being merged or replayed. During a rebase, inspect `git rebase --show-current-patch` when useful.
-- If no operation is active, identify the requested source and destination refs before starting one. Fetch relevant refs when needed and available; do not guess the target branch or replace a merge with a rebase. A conflict report from a pull request may require reproduction in a task worktree.
-- Follow the repository's worktree rules. A new worktree does not inherit an unmerged index or an active sequencer. If isolation is required for an existing conflict, retain the original operation, inspect its index stages, resolve in the isolated worktree, and transfer only reviewed resolutions back after checking for concurrent edits. Do not abort or restart the operation merely to create isolation.
+## When to Use
 
-Proceed once the conflicting paths, operation, and unrelated work are accounted for. If there are no conflicts, report that result rather than starting an unrelated integration.
+- A merge, rebase, cherry-pick, or stash application has unmerged paths.
+- The user wants a reported PR conflict reproduced and resolved.
+- For a readiness check alone, report the conflict without starting an integration.
 
-## Resolve intent
+## Process
 
-- Read each conflicted file, the base and both sides, and relevant callers, tests, and commit history. For an unmerged path, `git show ':1:path'`, `git show ':2:path'`, and `git show ':3:path'` expose the available base, ours, and theirs stages. Some stages are absent for additions or deletions.
-- During a rebase, **ours** is the rebased destination so far and **theirs** is the commit being replayed. Determine identity from the operation and commit contents before selecting a side; never treat these labels as synonymous with the user's preferred branch.
-- Preserve compatible intent from both sides, including nonconflicting changes elsewhere in the file. Resolve obsolete APIs or renamed symbols across affected callers and tests. Do not select a whole file or concatenate both blocks just to remove markers.
-- For rename/delete and modify/delete conflicts, follow the intended final file layout and update references. Inspect binary assets and submodule commits explicitly; text markers cannot resolve them.
-- Resolve source manifests first, then regenerate lockfiles and generated output with the repository's pinned tools. Preserve intended dependency versions and avoid unrelated upgrades. If the generator is unavailable, report the blocker rather than presenting hand-edited generated output as verified.
-- If incompatible behavior remains undecidable after reading the code and history, ask one focused question describing the alternatives and their consequences. Continue resolving independent files while waiting.
+### 1. Identify the operation and protect local work
 
-## Verify and stage
+Read repository instructions. Record the checkout path, branch or detached
+HEAD, commit, and operation in progress. Capture the baseline before editing.
 
-- Review both the conflicted areas and the surrounding integration. Run the repository's required checks and focused tests for the combined behavior; marker removal alone does not establish correctness. Distinguish pre-existing failures from resolution failures.
-- Search resolved paths for leftover conflict markers, checking matches against legitimate fixture or documentation content. Run `git diff --check` and, after staging, `git diff --cached --check`.
-- Stage only the resolved paths with explicit path arguments, including intentional deletions. Avoid broad staging commands that capture unrelated work. If a conflicted file contains unrelated local edits, preserve those edits separately before staging the resolution.
-- Require empty output from `git ls-files -u` before treating the index as resolved. Review the staged diff and final status against the recorded baseline; account for generated files, deletions, and any unexpected changes.
+```sh
+git status
+git diff
+git diff --cached
+git ls-files -u
+```
 
-## Finish the requested operation
+Separate unmerged paths from already staged merge results and unrelated
+staged, unstaged, or untracked work. Locate operation metadata through Git,
+for example `git rev-parse --git-path MERGE_HEAD` for a merge. Linked worktrees
+can have a `.git` file. Identify the actual commits involved. For a rebase,
+inspect `git rebase --show-current-patch` when useful.
 
-Continue an already authorized merge, rebase, or cherry-pick once its checks pass. Repeat resolution and verification if the next replayed commit conflicts. If the request is limited to editing conflicts, leave the reviewed resolutions staged and state the pending continuation. Stash application has no `--continue`; retain the stash until its contents are verified and removal is authorized.
+- **Active operation.** Follow repository worktree rules. A new worktree lacks
+  the active sequencer and unmerged index. If isolation is required, retain
+  the original operation, inspect its index stages, and transfer only reviewed
+  resolutions back after checking for concurrent edits.
+- **Reported PR conflict.** If no operation is active, confirm the source,
+  destination, and requested operation before starting. Fetch relevant refs
+  when needed and available. Reproduce in a task worktree when appropriate.
+  Never substitute a rebase for a requested merge.
 
-Preserve existing authorization across turns. Conflict resolution alone does not authorize pushing, force-pushing, dropping commits, skipping conflicted commits, aborting the operation, or discarding local work. Avoid destructive recovery commands as shortcuts.
+If there are no conflicts, report that result. Do not start an unrelated
+operation or restart an existing one for isolation.
 
-Report the resolved files, meaningful behavior choices, checks run, and whether the operation completed or awaits continuation. State any remaining conflicts, blocked checks, or decision needed from the user.
+### 2. Read the base and both sides
+
+Read each conflicted file alongside relevant callers, tests, and commit
+history. Inspect the available index stages, substituting the actual path.
+
+| Command | Stage | During a rebase |
+| --- | --- | --- |
+| `git show ':1:path'` | Base | Common starting point for the change |
+| `git show ':2:path'` | Ours | Destination plus commits replayed so far |
+| `git show ':3:path'` | Theirs | Commit currently being replayed |
+
+Additions and deletions can leave stages absent. Confirm each side’s identity
+from the commits before deciding what survives.
+
+### 3. Reconcile the intended behavior
+
+| Conflict | Resolution |
+| --- | --- |
+| Overlapping edits | Keep compatible changes from both sides, including edits outside the markers. Update callers and tests for renamed symbols or replaced APIs. |
+| Rename/delete or modify/delete | Determine the intended final layout and update references to moved or removed files. |
+| Binary asset or submodule | Inspect the assets or referenced commits directly and verify the selected result. |
+| Lockfile or generated output | Resolve source manifests first. Regenerate with pinned tools, preserving intended versions and avoiding unrelated upgrades. If the generator is unavailable, report the output as unverified. |
+
+If code and history leave incompatible outcomes, ask one focused question
+explaining the alternatives and consequences. Continue with independent files.
+
+### 4. Verify and stage the resolution
+
+1. Inspect the surrounding integration. Run required repository checks and
+   focused tests for both sides’ behavior. Separate pre-existing failures from
+   failures introduced by the resolution.
+2. Search resolved paths for conflict markers. Check matches against legitimate
+   fixtures and documentation. Run `git diff --check`.
+3. Preserve unrelated edits in conflicted files separately. Stage only reviewed
+   paths, including intentional deletions, with explicit path arguments.
+4. Run `git diff --cached --check`, `git ls-files -u`, `git diff --cached`,
+   and `git status`. Compare against the baseline, including generated files,
+   deletions, and unrelated edits.
+
+### 5. Finish only the requested operation
+
+- **Resolution only.** Leave the fixes staged and name the pending continuation.
+- **Authorized merge, rebase, or cherry-pick.** Continue once verification passes.
+  Repeat resolution and checks if the next commit conflicts.
+- **Stash application.** There is no `--continue`. Retain the stash until the
+  contents are verified and removal is authorized.
+
+Respect prior authorization. Resolving conflicts alone gives no permission to
+push, force-push, drop or skip commits, abort, or discard local work.
+
+## Common Rationalizations
+
+| Shortcut | What to check instead |
+| --- | --- |
+| “Ours is my feature branch.” | During a rebase, inspect stage 3 for the feature commit being replayed. |
+| “Both blocks compile together.” | Test that a shared side effect, such as sending a notification, happens only as intended. |
+| “The markers are gone.” | A modify/delete conflict can still have unmerged index entries. Check `git ls-files -u`. |
+
+## Red Flags
+
+- A whole-file selection discards changes outside the conflicting lines.
+- Regenerating a lockfile upgrades unrelated packages.
+- The staged diff includes local edits absent from the intended resolution.
+
+## Verification
+
+- [ ] Before continuing or declaring resolution, `git ls-files -u` returned no entries and both diff checks passed.
+- [ ] The staged changes match the intended resolutions and preserve unrelated work.
+- [ ] The report names resolved files, behavior choices, checks run, and any failures or gaps.
+- [ ] The final status states whether the operation completed, awaits continuation, or still needs a resolution or decision.
