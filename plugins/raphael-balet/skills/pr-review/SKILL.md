@@ -1,9 +1,9 @@
 ---
-name: ready-to-be-merged
+name: pr-review
 description: Assess whether a branch or pull request is ready to merge, or address merge blockers when asked. Use --comment to publish a GitHub review.
 ---
 
-# Ready to be merged
+# PR Review
 
 A readiness question calls for a review in chat. Preserve the checkout and index.
 If asked to make the change mergeable, fix only confirmed blockers and recheck
@@ -18,7 +18,7 @@ the result. Committing, pushing, and merging each need separate authorization.
   independent, parallel Standards and Spec reviews. Pass the exact diff,
   resolved base, and originating issue or spec. If no spec is available,
   check the stated goal directly and note any gaps. Keep the review scope,
-  questions, and final verdict governed by `ready-to-be-merged`. Code smells
+  questions, and final verdict governed by `pr-review`. Code smells
   alone are non-blocking.
 - Run applicable repository checks. Trace changed behavior through callers
   and run targeted regression tests for both the changed paths and existing
