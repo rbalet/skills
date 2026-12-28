@@ -22,8 +22,9 @@ the result. Committing, pushing, and merging each need separate authorization.
   alone are non-blocking.
 - Run applicable repository checks. Trace changed behavior through callers
   and run targeted regression tests for both the changed paths and existing
-  behavior at risk. Where coverage is missing, test plausible failures in
-  isolation and compare with the base when practical.
+  behavior at risk. On repeat reviews, replay earlier failures and check
+  the behavior the fixes had to preserve. Where coverage is missing, test
+  plausible failures in isolation and compare with the base when practical.
 - For a PR, check conflicts, required reviews, and CI for the reviewed SHA
   when accessible. Distinguish code readiness from GitHub merge eligibility.
 - Check the PR description against repository requirements and the diff.
@@ -41,6 +42,37 @@ the result. Committing, pushing, and merging each need separate authorization.
   Ask only about decisions that could change the verdict or fix and that
   the available evidence cannot settle.
 
+## Check each proposed fix
+
+Before reporting or fixing each bug, trace the smallest plausible fix
+through affected callers as if it were part of the diff. For the failing
+case and supported cases at risk, compare what the base did, what the
+reviewed revision does, and what the fix would change. Check overlapping
+fixes together.
+
+If the fix breaks another case, refine it and check again. Test the failing
+and preserved cases in isolation when practical. After an authorized edit,
+rerun those tests against the actual change. Keep risks introduced only by
+a proposed fix separate from blockers in the reviewed revision.
+
+## Decide whether to split
+
+If fixes keep exposing new changes or the combined fix is too large to
+verify in one session, stop expanding it and assess the split in chat.
+
+1. Use `mattpocock-skills:wayfinder` for the split decision only. Identify
+   the minimum change that meets the goal, what can ship separately, and
+   which decisions remain open. Recommend keeping or splitting the issue
+   and explain why.
+2. If Wayfinder requires explicit invocation, make that assessment directly
+   and include a ready-to-run `$mattpocock-skills:wayfinder` prompt with
+   the goal, evidence, and open decisions. Creating tracker issues requires
+   separate authorization.
+
+When asked or when independent changes would be easier to review or revert,
+suggest an order for the split. Keep tests and required docs with each
+change. Splitting is optional.
+
 ## Give a concise verdict
 
 Lead with the verdict and identify the branch or PR and revision reviewed.
@@ -55,14 +87,11 @@ Lead with the verdict and identify the branch or PR and revision reviewed.
   confirmed. Name the smallest check or decision needed to finish.
 
 For each blocker, give the triggering case, impact, file and line when
-available, and smallest fix. Summarize meaningful checks and gaps. Keep the
-tone factual and proportionate. Skip speculative concerns, style preferences,
-and unrelated pre-existing issues. Include optional suggestions only when
-useful and label them non-blocking.
-
-Discuss splitting when asked or when independent changes would be easier to
-review or revert separately. Suggest what to move and any ordering, keeping
-tests and required docs with their change. Splitting is optional.
+available, and smallest safe fix or unresolved decision. For bugs, name
+the behavior to preserve and how to test it. Summarize meaningful checks
+and gaps. Keep the tone factual and proportionate. Skip speculative concerns,
+style preferences, and unrelated pre-existing issues. Include optional
+suggestions only when useful and label them non-blocking.
 
 ## Publish on GitHub
 
