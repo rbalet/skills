@@ -1,4 +1,4 @@
 interface:
   display_name: "rBalet: report issue"
-  short_description: "Report GitHub issues and propose PRs for simple fixes"
+  short_description: "File or reuse GitHub issues and propose PRs for simple fixes"
   default_prompt: "Use $report-issue to report this problem. If the fix is simple, ask me before starting a linked PR."

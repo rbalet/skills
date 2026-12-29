@@ -30,6 +30,10 @@
 
 [What happened, with relevant output or measurements.]
 
+## Acceptance criteria
+
+[For agreed work, describe what someone can observe to verify the outcome.]
+
 ## Impact
 
 [Supported user impact. Rename to Security impact only when relevant.]

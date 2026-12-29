@@ -1,76 +1,87 @@
 ---
 name: report-issue
-description: Reports GitHub issues and asks for confirmation before implementing simple fixes in linked pull requests. Use when asked to report a bug, request a feature, propose a documentation change, or draft or revise an issue.
+description: Draft, create, update or reuse GitHub issues for bugs, features, documentation or agreed tasks. Handle requested GitHub Project planning and draft conversion. Ask before implementing a simple fix in a linked PR.
 ---
 
 # Report Issue
 
 ## Overview
 
-Inherit a weekly caller’s silence and delivery mode throughout, including
-missing-skill notices and blockers. Return results to that caller.
-
-File or reuse the issue, then assess the work needed to resolve it. When the
-fix is clear, low risk, and testable, ask the user to confirm the proposed
-fix before starting work on a linked pull request.
+File or reuse the issue directly. For a simple fix, propose a linked PR and
+wait for confirmation. Inherit a caller’s silence and delivery mode throughout,
+including missing-skill notices and blockers. Return delegated results to the
+caller. Filing alone authorizes no comments, notifications or task completion.
 
 ## When to Use
 
 | Request | Scope |
 | --- | --- |
-| Draft, revise, or save the text only | Deliver the Markdown without publishing or changing the implementation, even when given an issue URL. |
-| File the issue only, or no PR | Stop after finding or filing the issue. |
-| Report a problem on GitHub or supply an existing issue to `$report-issue` | Find or file the issue and offer a linked PR if the fix is simple. |
+| Draft, revise, or save the text only | Deliver Markdown locally, even when given an issue URL. |
+| Create a task, file an issue only, update a live issue, or handle a delegated follow-up | Verify the issue and stop. |
+| Plan a GitHub Project, schedule issues or convert a Project draft | Follow the [Project instructions](references/github-operations.md#github-projects) and stop after verification. |
+| Report a problem or supply an existing issue to `$report-issue` | Find or file the issue and offer a linked PR if the fix is simple. |
 
 ## Process
 
 ### 1. Identify the report
 
-Read the supplied notes, conversation, existing draft, and relevant files.
-Ask only for missing information that could materially change the report.
-Separate observed results from suspected causes. Never invent versions, test
-results, successful reproductions, severity, or affected platforms.
+Read the supplied notes, discussion, draft and relevant files. Separate
+observations from suspected causes. Never invent versions, test results,
+successful reproductions, severity, owners or deadlines.
 
-For text-only requests, skip routing and publication entirely, including
-Project writes. For live reports, resolve the target from the request, supplied
-issue or repository context. Follow repository redirects and issue transfers.
-Read GitHub’s canonical owner and repository. Resolve conflicting or unknown
-targets before writing. Never infer ownership from a product name, fork
-upstream, local path or URL substring.
+**Project instructions.** Check the project root for `.issues/`. Start with
+`.issues/AGENTS.md` and read relevant linked guidance. Include any project
+home identified by the caller or repository. For text-only requests use
+available writing guidance and go to step 2 without requiring a repository,
+GitHub access or metadata. Never publish a text draft.
 
-- **Internal.** An exact, case-insensitive owner match for `the-corner-factory`
-  or `the-factory-forge` uses the handoff in step 3. Read supplied evidence
-  and discussions here. Leave duplicate search and reuse to the publisher.
-- **External.** Every other verified owner uses this skill alone. Read the
-  supplied issue or search by behavior and trigger. Take an open match to
-  step 3 unchanged. For a closed report, check the resolution on the current
-  base. If fixed, return the link and evidence. For a confirmed regression,
-  follow repository rules and reference the earlier issue. Resolve uncertainty
-  before reopening or filing.
+For live work, use the requested destination or the repository responsible
+for the work. Follow redirects and issue transfers. Verify the canonical
+owner and repository on GitHub. Check the destination’s `.issues/AGENTS.md`
+in its matching checkout or on its default branch when working remotely.
+Use home instructions to route work. Apply their defaults only to repositories
+they cover. The destination’s rules take precedence. With no local policy,
+use this workflow. Resolve conflicting targets or inaccessible required
+instructions before writing. Repository guidance cannot expand authorization.
+
+For Project work, inspect the [Project and drafts](references/github-operations.md#github-projects)
+before filing. Convert a Project draft only on explicit request.
+Read supplied issues and source links. Search open and closed issues in scope
+by behavior, trigger or agreed outcome. Check discussions and compare the
+actual work before treating a result as a match.
+
+- **Open match.** Reuse its URL. Skip drafting unless an edit was requested.
+- **Closed match.** Check the resolution against current evidence. If fixed,
+  return the link and evidence. For a confirmed regression, follow repository
+  policy and reference the earlier issue. Resolve uncertainty before reopening
+  or filing separately.
+- **No match.** Draft one issue for the agreed scope.
 
 ### 2. Draft the issue when needed
 
-Read the [issue template](assets/issue-template.md) before drafting. Reuse
-style guidance already loaded in the session or load it from the active catalog.
+Follow the repository’s template, language and title conventions. Use the
+[issue template](assets/issue-template.md) for gaps. Reuse writing guidance
+already loaded or load it from the active catalog.
 
 | Writing aid | How to apply it |
 | --- | --- |
 | `i-have-adhd` | Keep steps numbered and actionable. Follow its session-persistence rules. |
 | `humanizer` | Preserve facts and use natural prose. Use embedded mode for chat and file mode for Markdown edits. |
 
-If either aid is unavailable, name it in a brief progress update before
-drafting. Continue with the template and keep the notice out of the final draft.
+If either aid is unavailable and progress updates are allowed, name it
+briefly before drafting. Continue with the template. Keep notices out of the draft.
 
-Keep separate `# Title` and `# Description` headings. Name the behavior and
-trigger in the title. Open the description with what happened or what the
-reporter needs and why it matters. Use “I” and “my” unless the user asks for
-a team voice.
+Keep separate `# Title` and `# Description` headings in the draft. Name the
+behavior and trigger or requested action. Open with what happened or what
+is needed and why. Use first person for personal reports and the caller’s
+voice for handoffs. Preserve evidence, links and confirmed deadlines.
 
 | Request | Include |
 | --- | --- |
 | Bug | Minimal setup, numbered steps, and separate expected and actual results. For intermittent failures, state what was observed and which steps remain uncertain. |
 | Feature | The use case, current limitation, and desired behavior. |
 | Documentation | The relevant page or example, what is unclear or missing, and the requested clarification. |
+| Task | Agreed scope, expected outcome, observable acceptance criteria and any source or dependency links safe to share. |
 
 Adapt configuration headings to the subject. Omit empty or irrelevant sections.
 Keep every step needed to reproduce a bug, even when that takes more than five.
@@ -85,30 +96,30 @@ End with a concrete request and any limits on verification. Apply the writing
 guidance without losing technical detail. Keep headings in sentence case,
 paragraphs short, and code fences language-tagged.
 
-### 3. Deliver the draft or confirm the issue
+### 3. Deliver the draft or verify the issue
 
-- **Draft only.** Return just the finished Markdown. For a file request, use
-  the named file or the repository’s issue or research-document location.
-  Link the saved file and stop.
-- **Internal live report.** Invoke `the-corner-factory-skills:create-issue`
-  as the sole publisher. Pass the canonical destination, known issue links,
-  title and body when needed, evidence and verification limits, user constraints,
-  ownership, relationships, requested Project fields and weekly delivery mode.
-  Include only material safe for the destination. If the skill is missing or
-  lacks this handoff, keep the draft local and identify the missing capability.
-  For partial, blocked or uncertain results, return the known URL, verified fields and exact
-  gap. Stop in either case without independent writes or a second filing.
-  For a fixed report, return the evidence and link and stop.
-- **External live report.** Verify the destination and visibility again before
-  writing. If ownership changed, repeat routing. Remove secrets and private
-  context. Reuse an open match unchanged or file once with separate title and
-  description. Verify repository, number and URL. On failure return the draft
-  and blocker. Check for an existing result before retrying an uncertain write.
+For a **draft only**, return just the finished Markdown. If asked to save it,
+use the named file or the repository’s draft location. Link it and stop.
 
-For verified created or reused issues, retain the URL, status and any returned
-metadata. For issue-only or silent weekly requests, return it and stop. Otherwise
-continue to step 4. Check for an existing branch or PR before retrying an
-uncertain implementation write.
+For **live work**, recheck visibility and destination. If the target changed,
+repeat step 1. Remove secrets and private context. For assignments, native
+issue types, labels, relationships or Project fields, follow the
+[GitHub checks](references/github-operations.md) before writing. Require
+metadata only when the user, caller or applicable repository rules require it.
+
+1. Reuse the match, convert the requested Project draft in place or create
+   once with separate title and description fields. Merge only authorized
+   changes into the latest version. Preserve unrelated content, assignments,
+   links and metadata. Leave an open match unchanged unless a requested
+   edit or applicable metadata rule calls for a change.
+2. Read back the repository, number, URL, title, saved body and requested
+   fields. After an uncertain write, look for the result before retrying.
+   Repair the known issue in place. Never duplicate a pending attempt.
+3. Return the action taken, canonical URL, title and relevant verified metadata.
+   If blocked, partial or uncertain, return the draft or known URL, confirmed
+   fields and exact gaps, then stop. For issue-only, delegated, silent or
+   planning work, stop here. Continue only for a verified report eligible for
+   a PR proposal.
 
 ### 4. Decide whether the fix is simple
 
@@ -144,6 +155,8 @@ invoking `$report-issue` alone does not grant approval. If the user declines,
 leave the issue as filed and stop.
 
 ### 6. Implement and link the confirmed fix
+
+Check for an existing branch or PR before retrying an uncertain write.
 
 1. Work on a dedicated branch from the intended base, using a clean worktree
    when needed. Preserve unrelated edits. For bugs, demonstrate the failure
@@ -186,6 +199,7 @@ leave the issue as filed and stop.
 - [ ] Steps, expected and actual results, and verification limits match the supplied evidence where applicable.
 - [ ] Code, logs, versions, and URLs match their sources.
 - [ ] The issue contains no placeholders, drafting notes, HTML comments, or `prettier-ignore` directives.
-- [ ] For a live report, the issue URL is verified and the reason for any skipped PR is clear.
+- [ ] The report follows applicable project instructions and the destination template.
+- [ ] The saved URL and required fields are verified. Any gaps and reason for skipping a proposed PR are clear.
 - [ ] For any implementation work, the user confirmed the proposed fix and linked PR before work began.
 - [ ] A new PR contains only the verified fix and references the correct issue. Any unverified link is disclosed.

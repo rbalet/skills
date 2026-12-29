@@ -61,7 +61,13 @@ Once you confirm, Codex creates a branch, implements and verifies the fix, pushe
 
 If the fix needs a design decision, checks fail, or access is missing, you get the issue or draft and a short explanation.
 
-Ask for **a draft only** to keep the report local, or **the issue only** to file it without attempting a PR.
+Ask for **a draft only** to keep the report local, or **the issue only** to file it without attempting a PR. Delegated tasks and GitHub Project planning also stop after verification.
+
+### Repository instructions
+
+Put project-specific issue guidance in `.issues/AGENTS.md` at the repository root. Link any additional instructions from there. For example, describe where to file work, how to choose a type or assignee, and how to schedule roadmap items. In a multi-repository project, identify which repositories share those defaults.
+
+`$report-issue` reads the home guidance for routing and checks the destination’s own instructions and issue templates. Without custom instructions it works directly on GitHub, including repositories with no issue types or required assignees. See the [GitHub checks](plugins/raphael-balet/skills/report-issue/references/github-operations.md) for optional verification and Project operations.
 
 ## PR review options
 
@@ -109,7 +115,6 @@ Each skill follows [Addy Osmani’s skill structure](https://github.com/addyosma
 | `$pr-review` | [`mattpocock-skills:wayfinder`][mattpocock] | Assesses whether expanding fixes should be split. If explicit invocation is required, you get a prompt to run it. |
 | `$pr-review` | [`impeccable`](https://github.com/pbakaus/impeccable#installation) | Optional for UI reviews. |
 | `$pr-review`, `$report-issue` | [`humanizer`](https://github.com/blader/humanizer#codex) | Optional for reviewing prose and polishing issue drafts. |
-| `$report-issue` | `the-corner-factory-skills:create-issue` | Required only for live reports in `the-corner-factory` or `the-factory-forge`. If unavailable, the report stays local. External repositories and drafts work independently. |
 | `$report-issue` | [`i-have-adhd`](https://github.com/ayghri/i-have-adhd/blob/main/INSTALL.md) | Optional for concise, numbered reproduction steps. |
 
 If either writing skill is missing, `$report-issue` tells you and continues with the bundled template.
