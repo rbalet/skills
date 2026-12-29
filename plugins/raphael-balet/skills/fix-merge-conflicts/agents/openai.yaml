@@ -1,4 +1,4 @@
 interface:
-  display_name: "Fix Merge Conflicts"
+  display_name: "rBalet: fix merge conflicts"
   short_description: "Resolve Git conflicts and verify both sides’ changes"
   default_prompt: "Use $fix-merge-conflicts to resolve the current conflicts, preserve my local edits, and verify the result."
