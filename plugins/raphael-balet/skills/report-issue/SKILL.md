@@ -7,6 +7,9 @@ description: Reports GitHub issues and asks for confirmation before implementing
 
 ## Overview
 
+Inherit a weekly caller’s silence and delivery mode throughout, including
+missing-skill notices and blockers. Return results to that caller.
+
 File or reuse the issue, then assess the work needed to resolve it. When the
 fix is clear, low risk, and testable, ask the user to confirm the proposed
 fix before starting work on a linked pull request.
@@ -28,13 +31,22 @@ Ask only for missing information that could materially change the report.
 Separate observed results from suspected causes. Never invent versions, test
 results, successful reproductions, severity, or affected platforms.
 
-For a live report, identify the target repository from the request, issue URL,
-or project context. Resolve any ambiguity before publishing. Read the supplied
-issue or search for the same behavior and trigger before filing a new one.
-Reuse a matching open issue without rewriting it and go to step 3. If a
-previous report was closed, check the resolution against the current base.
-If already fixed, return the evidence and link. For a confirmed regression,
-follow the project's reporting rules and reference the earlier issue.
+For text-only requests, skip routing and publication entirely, including
+Project writes. For live reports, resolve the target from the request, supplied
+issue or repository context. Follow repository redirects and issue transfers.
+Read GitHub’s canonical owner and repository. Resolve conflicting or unknown
+targets before writing. Never infer ownership from a product name, fork
+upstream, local path or URL substring.
+
+- **Internal.** An exact, case-insensitive owner match for `the-corner-factory`
+  or `the-factory-forge` uses the handoff in step 3. Read supplied evidence
+  and discussions here. Leave duplicate search and reuse to the publisher.
+- **External.** Every other verified owner uses this skill alone. Read the
+  supplied issue or search by behavior and trigger. Take an open match to
+  step 3 unchanged. For a closed report, check the resolution on the current
+  base. If fixed, return the link and evidence. For a confirmed regression,
+  follow repository rules and reference the earlier issue. Resolve uncertainty
+  before reopening or filing.
 
 ### 2. Draft the issue when needed
 
@@ -78,13 +90,25 @@ paragraphs short, and code fences language-tagged.
 - **Draft only.** Return just the finished Markdown. For a file request, use
   the named file or the repository’s issue or research-document location.
   Link the saved file and stop.
-- **Live report.** Reuse the matching issue or file it once, mapping the title
-  and description to GitHub’s separate fields. Verify the repository, number,
-  and URL. If filing fails, return the draft and the blocker. Never invent an
-  issue number. For an issue-only request, return the URL and stop.
+- **Internal live report.** Invoke `the-corner-factory-skills:create-issue`
+  as the sole publisher. Pass the canonical destination, known issue links,
+  title and body when needed, evidence and verification limits, user constraints,
+  ownership, relationships, requested Project fields and weekly delivery mode.
+  Include only material safe for the destination. If the skill is missing or
+  lacks this handoff, keep the draft local and identify the missing capability.
+  For partial, blocked or uncertain results, return the known URL, verified fields and exact
+  gap. Stop in either case without independent writes or a second filing.
+  For a fixed report, return the evidence and link and stop.
+- **External live report.** Verify the destination and visibility again before
+  writing. If ownership changed, repeat routing. Remove secrets and private
+  context. Reuse an open match unchanged or file once with separate title and
+  description. Verify repository, number and URL. On failure return the draft
+  and blocker. Check for an existing result before retrying an uncertain write.
 
-After any uncertain GitHub write, check for the resulting issue, branch, or PR
-before retrying. Retry only after confirming it was not created.
+For verified created or reused issues, retain the URL, status and any returned
+metadata. For issue-only or silent weekly requests, return it and stop. Otherwise
+continue to step 4. Check for an existing branch or PR before retrying an
+uncertain implementation write.
 
 ### 4. Decide whether the fix is simple
 

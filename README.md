@@ -109,6 +109,7 @@ Each skill follows [Addy Osmani’s skill structure](https://github.com/addyosma
 | `$pr-review` | [`mattpocock-skills:wayfinder`][mattpocock] | Assesses whether expanding fixes should be split. If explicit invocation is required, you get a prompt to run it. |
 | `$pr-review` | [`impeccable`](https://github.com/pbakaus/impeccable#installation) | Optional for UI reviews. |
 | `$pr-review`, `$report-issue` | [`humanizer`](https://github.com/blader/humanizer#codex) | Optional for reviewing prose and polishing issue drafts. |
+| `$report-issue` | `the-corner-factory-skills:create-issue` | Required only for live reports in `the-corner-factory` or `the-factory-forge`. If unavailable, the report stays local. External repositories and drafts work independently. |
 | `$report-issue` | [`i-have-adhd`](https://github.com/ayghri/i-have-adhd/blob/main/INSTALL.md) | Optional for concise, numbered reproduction steps. |
 
 If either writing skill is missing, `$report-issue` tells you and continues with the bundled template.
