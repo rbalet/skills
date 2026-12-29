@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "raphael-balet",
-      "description": "Report GitHub issues, propose linked PRs for simple fixes, resolve Git conflicts, and review pull requests.",
+      "description": "Pick or report GitHub issues, propose linked PRs for simple fixes, resolve Git conflicts, and review pull requests.",
       "source": {
         "source": "local",
         "path": "./plugins/raphael-balet"

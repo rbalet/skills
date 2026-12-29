@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "raphael-balet",
   "version": "0.1.0",
-  "description": "Report GitHub issues, propose linked PRs for simple fixes, resolve Git conflicts, and review pull requests.",
+  "description": "Pick or report GitHub issues, propose linked PRs for simple fixes, resolve Git conflicts, and review pull requests.",
   "author": {
     "name": "Raphaël Balet"
   },
@@ -11,11 +11,12 @@
     "com.openai": {
       "interface": {
         "displayName": "Raphaël Balet’s Agent Skills",
-        "shortDescription": "Report issues, resolve Git conflicts, and review PRs",
-        "longDescription": "File or reuse a GitHub issue. For simple fixes, Codex asks for your confirmation before starting a linked PR. You can also request a draft, resolve Git conflicts while protecting local work, or check a pull request for regressions and merge blockers. Reviews stay in chat unless you ask to publish them.",
+        "shortDescription": "Pick and report issues, resolve conflicts, and review PRs",
+        "longDescription": "Find a GitHub issue you can start now and see why it matters. File or reuse an issue. For simple fixes, Codex asks for your confirmation before starting a linked PR. You can also request a draft, resolve Git conflicts while protecting local work, or check a pull request for regressions and merge blockers. Reviews stay in chat unless you ask to publish them.",
         "developerName": "Raphaël Balet",
         "category": "Developer Tools",
         "defaultPrompt": [
+          "Which GitHub issue should I work on next, and why?",
           "Report this GitHub issue and ask me before starting a PR for a simple fix.",
           "Resolve the current Git conflicts and verify both changes.",
           "Check whether this branch is ready to merge."

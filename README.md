@@ -1,23 +1,24 @@
 # Raphaël Balet’s Agent Skills
 
-**Three Git and GitHub workflows for Codex.**
+**Four Git and GitHub workflows for Codex.**
 
-Report a GitHub issue and review a proposed fix, resolve conflicts without losing local edits, or check whether a pull request is ready to merge.
+Pick your next GitHub issue, report a problem and review a proposed fix, resolve conflicts without losing local edits, or check whether a pull request is ready to merge.
 
 ```text
-        REPORT                  RESOLVE                 REVIEW
-  ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-  │  Notes + logs   │     │   Both sides    │     │  Diff + tests   │
-  │        ↓        │     │        ↓        │     │        ↓        │
-  │  Issue (+ PR)   │     │   Staged fix    │     │  Merge verdict  │
-  └─────────────────┘     └─────────────────┘     └─────────────────┘
-     $report-issue       $fix-merge-conflicts         $pr-review
+         PICK                   REPORT                  RESOLVE                 REVIEW
+  ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
+  │   Open issues   │     │  Notes + logs   │     │   Both sides    │     │  Diff + tests   │
+  │        ↓        │     │        ↓        │     │        ↓        │     │        ↓        │
+  │   Next issue    │     │  Issue (+ PR)   │     │   Staged fix    │     │  Merge verdict  │
+  └─────────────────┘     └─────────────────┘     └─────────────────┘     └─────────────────┘
+      $next-issue            $report-issue       $fix-merge-conflicts         $pr-review
 ```
 
 ## Choose a skill
 
 | What you need | Skill | Example prompt |
 | --- | --- | --- |
+| Choose what to work on | [`$next-issue`][next] | `$next-issue I have an hour. Which frontend bug should I tackle?` |
 | Report a problem | [`$report-issue`][issue] | `$report-issue The installation guide links to a missing page. The new page is docs/setup.md.` |
 | Resolve a Git conflict | [`$fix-merge-conflicts`][conflicts] | `$fix-merge-conflicts Resolve this rebase and leave the fixes staged.` |
 | Decide whether to merge | [`$pr-review`][review] | `$pr-review Is this branch ready to merge into main?` |
@@ -37,6 +38,18 @@ codex plugin add mattpocock-skills@mattpocock
 ```
 
 Start a new Codex chat after installation.
+
+## Choosing the next issue
+
+`$next-issue` searches the current repository by default. You can name a repository, organization, or GitHub Project, or limit the search to your assignments. Outside a repository, it starts with your open assignments.
+
+| Prompt | Result |
+| --- | --- |
+| `$next-issue` | One recommendation with a way to verify the fix |
+| `$next-issue --list` | Up to 10 issues in priority order |
+| `$next-issue --list 5 assigned to me` | Up to 5 issues assigned to you in priority order |
+
+Each recommendation includes an issue link, why it matters now, and a first step. Use `--list [number]` with any positive integer to set the count. If fewer issues are ready, the skill explains why. The search leaves GitHub and your checkout unchanged.
 
 ## Issue reports and linked PRs
 
@@ -79,6 +92,7 @@ A confirmed blocker takes precedence. Only threads that the repository requires 
 
 Each skill follows [Addy Osmani’s skill structure](https://github.com/addyosmani/agent-skills/blob/main/docs/skill-anatomy.md). It explains when to use it, walks through the task, flags common mistakes, and ends with a verification checklist.
 
+- [**Next Issue**][next] scans summaries first, then checks the leading candidates for blockers, active contributors, and existing fixes. It weighs project priorities, user impact, and work each fix would unblock.
 - [**Report Issue**][issue] uses the [issue template][template] to separate observations from suspected causes and checks for existing issues and PRs before creating new ones.
 - [**Fix Merge Conflicts**][conflicts] compares the base and both changes, checks the combined behavior, and stages only the resolutions. Continuing the Git operation depends on what you requested.
 - [**PR Review**][review] checks the diff, tests proposed fixes for regressions, and distinguishes code readiness from GitHub merge requirements.
@@ -86,7 +100,7 @@ Each skill follows [Addy Osmani’s skill structure](https://github.com/addyosma
 <details>
 <summary><strong>External skills and when they apply</strong></summary>
 
-`$fix-merge-conflicts` runs on its own.
+`$next-issue` and `$fix-merge-conflicts` run without external skills.
 
 | Used by | External skill | When it applies |
 | --- | --- | --- |
@@ -101,6 +115,7 @@ If either writing skill is missing, `$report-issue` tells you and continues with
 
 </details>
 
+[next]: plugins/raphael-balet/skills/next-issue/SKILL.md
 [issue]: plugins/raphael-balet/skills/report-issue/SKILL.md
 [conflicts]: plugins/raphael-balet/skills/fix-merge-conflicts/SKILL.md
 [review]: plugins/raphael-balet/skills/pr-review/SKILL.md

@@ -1,0 +1,4 @@
+interface:
+  display_name: "rBalet: next issue"
+  short_description: "Pick one GitHub issue or rank several with --list"
+  default_prompt: "Use $next-issue to pick the next GitHub issue I should work on and suggest a first step."
