@@ -80,7 +80,9 @@ $pr-review --comment <PR URL>
 $pr-review --approve <PR URL>
 ```
 
-`--fix` applies local fixes for confirmed blockers and reruns the relevant checks and regression tests. It leaves the working tree unchanged if there are no blockers. Committing, pushing, and merging each require separate authorization.
+`--fix` applies local fixes for confirmed blockers and reruns the relevant checks. For stateful changes, it tests how the next action affects the result. A fresh reviewer checks the final patch for regressions, including cases the original tests missed. If independent review is unavailable, the local fix is reported as unverified.
+
+Without confirmed blockers, the working tree stays unchanged. Committing, pushing, and merging each require separate authorization.
 
 You can combine `--fix` with either publishing flag. The GitHub review reflects the PR head. Local fixes are reported separately in chat.
 

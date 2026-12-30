@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Review a branch or PR for merge readiness. Use --fix to fix confirmed blockers and rerun checks, --comment to publish a GitHub review, or --approve to approve a ready PR.
+description: Review a branch or PR for merge readiness. Use --fix to fix confirmed blockers locally and independently review the patch, --comment to publish a GitHub review, or --approve to approve a ready PR.
 ---
 
 # PR Review
@@ -13,7 +13,8 @@ change from pending GitHub requirements and gaps in the evidence.
 ## When to Use
 
 - **“Is this ready to merge?”** Review in chat. Preserve the checkout and index.
-- **`--fix` or “Make this mergeable.”** Fix confirmed blockers locally and rerun checks.
+- **`--fix` or “Make this mergeable.”** Fix confirmed blockers locally, rerun
+  checks, and get an independent review of the final patch.
 - **“Post the review.”** Use the [publishing rules](#6-publish-on-github) for
   explicit requests, `--comment`, or `--approve`.
 
@@ -46,7 +47,8 @@ and verdict.
 
 Before investigating another edge case, proposing a fix, or repeating a
 review, ask yourself **What could break, for whom, and how does the PR cause
-or worsen it?** Apply this check to reviewer and bot suggestions too.
+or worsen it?** Apply the same question to each proposed fix and to reviewer
+and bot suggestions.
 
 - Continue for a project requirement or a concrete risk to a supported
   workflow, including rare inputs and newly exposed failures in unchanged
@@ -61,10 +63,25 @@ or worsen it?** Apply this check to reviewer and bot suggestions too.
 
 ### 2. Test the change and check the PR
 
-Run applicable repository checks on the current revision. On a full review,
-test the affected workflow end to end. For persisted data, save, reload, edit
-again, and verify the second save. Test plausible failures in isolation and
-compare with the base when practical.
+Run applicable repository checks on the current revision. Inspect scripts
+and CI for coverage of changed files, including tests. If typed tests only
+get transpiled, run the project's type checker with the config that includes
+them. For example, in an npm project with TypeScript installed, build any
+required dependencies, then run `npm exec -- tsc -p tsconfig.spec.json --noEmit`
+if that config applies. Flag skipped checks and distinguish new failures from
+baseline failures. Suggest adding a missing type check to CI when relevant.
+
+On a full review, test the affected workflow end to end. For persisted data,
+save, reload, edit again, and verify the second save. Test plausible failures
+in isolation and compare with the base when practical.
+
+For stateful changes, test the sequences the change can disrupt. Vary the
+active item itself and a neighboring item separately. Where timing matters,
+try the next action both before and after the pending update renders or
+commits. Continue through a subsequent edit, reset, or model write. At each
+step, check the expected state of each affected consumer. For UI selections,
+check the model, native control, visible selection, and ARIA state together.
+A pending choice may differ from the model until blur or submit.
 
 On repeat reviews, replay earlier failures and check the behavior each fix
 must preserve. When reusing prior coverage, limit new exploration to risks
@@ -108,10 +125,25 @@ With `--fix` or an explicit fix request, fix only confirmed blockers. Make
 the smallest safe edits against the reviewed revision and preserve unrelated
 work. If there are no confirmed blockers, leave the checkout unchanged.
 
-After editing, rerun the applicable repository checks and targeted regression
-tests for the original failures and supported cases at risk. Reassess the
-result and report what changed, which checks passed, failed or could not run,
-and any remaining blockers.
+#### Verify the final local patch
+
+After editing, rerun the applicable checks from step 2. Include regression
+tests for the original failures and the supported sequences each fix puts at risk.
+
+Give a fresh, independent reviewer the combined fix diff against the reviewed
+revision, including new files. Supply the original findings, intended behavior,
+and scope check. Ask for a read-only review that traces affected consumers,
+tries a plausible failure beyond the author's tests, and reports what they
+checked, reproducible regressions, and gaps.
+
+Verify findings against the base, reviewed revision, and patch. Fix confirmed
+regressions within scope. After any further edits, rerun affected checks and
+repeat independent review on the updated diff.
+
+Declare the local fix complete only when the exact final patch has passed
+independent review and applicable checks, with no confirmed blockers left.
+If a required check or independent review is unavailable, report the local
+fix as unverified and name the gap.
 
 `--fix` alone keeps the review in chat. When combined with `--comment` or
 `--approve`, base the GitHub verdict solely on the reviewed PR head. Report
@@ -203,5 +235,5 @@ Treat an explicit request to post as `--comment`. The `--approve` flag includes
 
 - [ ] The verdict names the reviewed revision, checks run, and any missing evidence.
 - [ ] Each blocker names a violated requirement or a regression, its impact, and a safe next step.
-- [ ] After fixes, report rerun checks, failures, and any remaining blockers.
+- [ ] After fixes, report the changes, rerun checks, independent review of the final patch, and remaining blockers or gaps.
 - [ ] For publication, the review link confirms the intended event and SHA, or the error or uncertainty is explicit.
