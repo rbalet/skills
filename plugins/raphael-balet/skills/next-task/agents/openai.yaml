@@ -1,0 +1,4 @@
+interface:
+  display_name: "rBalet: next task"
+  short_description: "Rank GitHub tasks, including those in Outlook’s Copilot folder"
+  default_prompt: "Use $next-task to choose my next GitHub issue, PR review or follow-up and suggest a first step."

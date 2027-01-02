@@ -1,24 +1,25 @@
 # Raphaël Balet’s Agent Skills
 
-**Four Git and GitHub workflows for Codex.**
+**Five workflows for Git, GitHub and Outlook in Codex.**
 
-Pick your next GitHub issue, report a problem and review a proposed fix, resolve conflicts without losing local edits, or check whether a pull request is ready to merge.
+Choose your next issue or PR review, clear handled GitHub notifications from Outlook, report a problem, resolve conflicts without losing local edits, or check whether a pull request is ready to merge.
 
 ```text
-         PICK                   REPORT                  RESOLVE                 REVIEW
-  ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-  │   Open issues   │     │  Notes + logs   │     │   Both sides    │     │  Diff + tests   │
-  │        ↓        │     │        ↓        │     │        ↓        │     │        ↓        │
-  │   Next issue    │     │  Issue (+ PR)   │     │   Staged fix    │     │  Merge verdict  │
-  └─────────────────┘     └─────────────────┘     └─────────────────┘     └─────────────────┘
-      $next-issue            $report-issue       $fix-merge-conflicts         $pr-review
+      PICK                CLEAN UP              REPORT              RESOLVE              REVIEW
+┌────────────────┐  ┌────────────────┐  ┌────────────────┐  ┌────────────────┐  ┌────────────────┐
+│  Issues + PRs  │  │  Copilot mail  │  │  Notes + logs  │  │   Both sides   │  │  Diff + tests  │
+│       ↓        │  │       ↓        │  │       ↓        │  │       ↓        │  │       ↓        │
+│   Next task    │  │ Deleted Items  │  │  Issue (+ PR)  │  │   Staged fix   │  │ Merge verdict  │
+└────────────────┘  └────────────────┘  └────────────────┘  └────────────────┘  └────────────────┘
+    $next-task       $cleanup-mailbox      $report-issue    $fix-merge-conflicts    $pr-review
 ```
 
 ## Choose a skill
 
 | What you need | Skill | Example prompt |
 | --- | --- | --- |
-| Choose what to work on | [`$next-issue`][next] | `$next-issue I have an hour. Which frontend bug should I tackle?` |
+| Choose what to work on | [`$next-task`][next] | `$next-task --list 5 --unassigned` |
+| Clean up GitHub notifications in Outlook | [`$cleanup-mailbox`][cleanup] | `$cleanup-mailbox` |
 | Report a problem | [`$report-issue`][issue] | `$report-issue The installation guide links to a missing page. The new page is docs/setup.md.` |
 | Resolve a Git conflict | [`$fix-merge-conflicts`][conflicts] | `$fix-merge-conflicts Resolve this rebase and leave the fixes staged.` |
 | Decide whether to merge | [`$pr-review`][review] | `$pr-review Is this branch ready to merge into main?` |
@@ -39,17 +40,36 @@ codex plugin add mattpocock-skills@mattpocock
 
 Start a new Codex chat after installation.
 
-## Choosing the next issue
+## Choosing the next task
 
-`$next-issue` searches the current repository by default. You can name a repository, organization, or GitHub Project, or limit the search to your assignments. Outside a repository, it starts with your open assignments.
+`$next-task` ranks your assigned issues and PRs, incoming review requests, and follow-ups on your own PRs. It checks what changed since your last review and who needs to act next. It searches the current repository unless you name a repository, organization, or GitHub Project. Outside a repository, it starts with your personal work across GitHub.
+
+Use `--issue` for issues only or `--pr` for PR reviews, re-reviews and follow-ups on your own PRs. Both flags together or neither give a mixed result. These filters work with a single pick or a list.
+
+Add `--unassigned` to give issues and PRs with no assignees the same weight as your assignments. A PR can have a requested reviewer even when it has no assignee. The skill checks for active contributors and labels unassigned picks. It never assigns work or posts a review.
+
+Use `--email` to rank only GitHub work from Outlook’s **Copilot** folder across repositories. You can narrow the scope by naming a repository, organization or project. Direct questions count even without assignment. Mail stays untouched.
 
 | Prompt | Result |
 | --- | --- |
-| `$next-issue` | One recommendation with a way to verify the fix |
-| `$next-issue --list` | Up to 10 issues in priority order |
-| `$next-issue --list 5 assigned to me` | Up to 5 issues assigned to you in priority order |
+| `$next-task` | One recommendation with a way to verify success |
+| `$next-task --list` | Up to 10 tasks in priority order |
+| `$next-task --email --pr --list 3` | Up to 3 PRs needing your attention from Copilot mail |
+| `$next-task --list --issue --unassigned` | Up to 10 assigned or unassigned issues |
+| `$next-task --pr --list 5 --unassigned` | Up to 5 PRs to review, re-review or follow up on |
+| `$next-task --unassigned` | One pick from your work and unassigned tasks |
+| `$next-task --list 5 --unassigned on ngx-formly/ngx-formly` | Up to 5 tasks from both groups in that repository |
+| `$next-task --unassigned --list 3 reviews only` | Up to 3 PRs to review, including unassigned PRs |
+| `$next-task --list 5 unassigned only` | Up to 5 tasks with no assignees |
+| `$next-task --list 5 assigned to me only` | Up to 5 tasks explicitly assigned to you |
 
-Each recommendation includes an issue link, why it matters now, and a first step. Use `--list [number]` with any positive integer to set the count. If fewer issues are ready, the skill explains why. The search leaves GitHub and your checkout unchanged.
+Each recommendation includes a link, why it matters now, and a first step. Use `--list [number]` with any positive integer to set the count. If fewer tasks are ready, the skill explains why. The search leaves GitHub and your checkout unchanged.
+
+## Cleaning up Copilot mail
+
+Connect Outlook Email and GitHub for both mailbox workflows. Run `$cleanup-mailbox` to move GitHub notifications in **Copilot** to **Deleted Items** for closed issues and closed or merged PRs. For open threads, it moves only messages you already answered or reviewed on GitHub. New questions, unreviewed updates and uncertain matches stay in place.
+
+Use `$cleanup-mailbox preview` to see what would move without changing mail.
 
 ## Issue reports and linked PRs
 
@@ -100,7 +120,8 @@ A confirmed blocker takes precedence. Only threads that the repository requires 
 
 Each skill follows [Addy Osmani’s skill structure](https://github.com/addyosmani/agent-skills/blob/main/docs/skill-anatomy.md). It explains when to use it, walks through the task, flags common mistakes, and ends with a verification checklist.
 
-- [**Next Issue**][next] scans summaries first, then checks the leading candidates for blockers, active contributors, and existing fixes. It weighs project priorities, user impact, and work each fix would unblock.
+- [**Next Task**][next] checks issues and PRs for blockers, active contributors, outstanding reviews, and existing fixes. It weighs project priorities, user impact, and work each task would unblock.
+- [**Cleanup Mailbox**][cleanup] checks current GitHub status, replies and reviews before moving individual Outlook messages.
 - [**Report Issue**][issue] uses the [issue template][template] to separate observations from suspected causes and checks for existing issues and PRs before creating new ones.
 - [**Fix Merge Conflicts**][conflicts] compares the base and both changes, checks the combined behavior, and stages only the resolutions. Continuing the Git operation depends on what you requested.
 - [**PR Review**][review] checks the diff, tests proposed fixes for regressions, and distinguishes code readiness from GitHub merge requirements.
@@ -108,7 +129,7 @@ Each skill follows [Addy Osmani’s skill structure](https://github.com/addyosma
 <details>
 <summary><strong>External skills and when they apply</strong></summary>
 
-`$next-issue` and `$fix-merge-conflicts` run without external skills.
+`$next-task`, `$cleanup-mailbox` and `$fix-merge-conflicts` run without external skills.
 
 | Used by | External skill | When it applies |
 | --- | --- | --- |
@@ -123,7 +144,8 @@ If either writing skill is missing, `$report-issue` tells you and continues with
 
 </details>
 
-[next]: plugins/raphael-balet/skills/next-issue/SKILL.md
+[next]: plugins/raphael-balet/skills/next-task/SKILL.md
+[cleanup]: plugins/raphael-balet/skills/cleanup-mailbox/SKILL.md
 [issue]: plugins/raphael-balet/skills/report-issue/SKILL.md
 [conflicts]: plugins/raphael-balet/skills/fix-merge-conflicts/SKILL.md
 [review]: plugins/raphael-balet/skills/pr-review/SKILL.md

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "raphael-balet",
-  "version": "0.4.0",
-  "description": "Pick or report GitHub issues, propose linked PRs for simple fixes, resolve Git conflicts, and review pull requests.",
+  "version": "0.5.0",
+  "description": "Rank GitHub tasks, clean up GitHub notifications in Outlook, report issues, propose linked PRs, resolve Git conflicts, and review pull requests.",
   "author": {
     "name": "Raphaël Balet"
   },
@@ -11,12 +11,12 @@
     "com.openai": {
       "interface": {
         "displayName": "Raphaël Balet’s Agent Skills",
-        "shortDescription": "Pick and report issues, resolve conflicts, and review PRs",
-        "longDescription": "Find a GitHub issue you can start now and see why it matters. File or reuse an issue. For simple fixes, Codex asks for your confirmation before starting a linked PR. You can also request a draft, resolve Git conflicts while protecting local work, or check a pull request for regressions and merge blockers. Reviews stay in chat unless you ask to publish them.",
+        "shortDescription": "Rank tasks, triage GitHub mail, resolve conflicts and review PRs",
+        "longDescription": "Choose your next GitHub issue, PR review, or follow-up. Include unassigned work with --unassigned or use --email to rank work from Outlook’s Copilot folder. Cleanup Mailbox moves answered, closed or merged notifications to Deleted Items. File or reuse an issue. For simple fixes, Codex asks for your confirmation before starting a linked PR. You can also request a draft, resolve Git conflicts while protecting local work, or check a pull request for regressions and merge blockers. Reviews stay in chat unless you ask to publish them.",
         "developerName": "Raphaël Balet",
         "category": "Developer Tools",
         "defaultPrompt": [
-          "Which GitHub issue should I work on next, and why?",
+          "Which GitHub issue or PR review should I tackle next, and why?",
           "Report this GitHub issue and ask me before starting a PR for a simple fix.",
           "Resolve the current Git conflicts and verify both changes.",
           "Check whether this branch is ready to merge."

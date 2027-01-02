@@ -1,0 +1,3 @@
+interface:
+  display_name: "rBalet: cleanup mailbox"
+  short_description: "Clean up GitHub notifications in Outlook’s Copilot folder"
