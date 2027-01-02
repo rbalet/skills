@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "raphael-balet",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Rank GitHub tasks, clean up GitHub notifications in Outlook, report issues, propose linked PRs, resolve Git conflicts, and review pull requests.",
   "author": {
     "name": "Raphaël Balet"

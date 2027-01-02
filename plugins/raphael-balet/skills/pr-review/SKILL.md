@@ -209,11 +209,21 @@ Treat an explicit request to post as `--comment`. The `--approve` flag includes
 1. Check existing threads and reviews. If the same account already has an
    equivalent active review on the same SHA with the intended event, return
    its link and stop. Reference existing findings instead of repeating them.
-2. Otherwise submit one review on that SHA. Begin with **AI-assisted review.**
-   Include the verdict and relevant checks for that revision only. Place new
-   verified blockers inline where the diff permits. Put other findings in the
-   body and label optional suggestions separately.
-3. On rejection, report the error without switching events. On timeout, check
+2. For both `--comment` and `--approve`, always apply `$i-have-adhd` to the
+   review body and every inline comment, regardless of the GitHub event.
+   Reuse its loaded instructions or read its installed `SKILL.md` directly
+   (e.g. `~/.agents/skills/i-have-adhd/SKILL.md`) if it requires explicit
+   invocation. If unavailable, keep the review in chat and name the missing
+   skill. Keep writing instructions private.
+3. Begin with **AI-assisted review.** Give the verdict and reviewed SHA,
+   then the most important action, if any. Summarize checks for that SHA.
+   Group related findings by fix, highest impact first, with at most five
+   items per group. Preserve every verified blocker. Place new blockers
+   inline where the diff permits. Number multi-step reproductions and give
+   one concrete next step per fix. Put other findings in the body and label
+   optional suggestions **non-blocking**.
+4. Submit one review on that SHA using the event above.
+5. On rejection, report the error without switching events. On timeout, check
    whether GitHub recorded the review before retrying. If uncertain, stop and
    report that uncertainty. Return the review link or error with the assessment.
 
@@ -236,4 +246,5 @@ Treat an explicit request to post as `--comment`. The `--approve` flag includes
 - [ ] The verdict names the reviewed revision, checks run, and any missing evidence.
 - [ ] Each blocker names a violated requirement or a regression, its impact, and a safe next step.
 - [ ] After fixes, report the changes, rerun checks, independent review of the final patch, and remaining blockers or gaps.
+- [ ] Before posting, the body and every inline comment follow `$i-have-adhd` and cover all verified blockers.
 - [ ] For publication, the review link confirms the intended event and SHA, or the error or uncertainty is explicit.

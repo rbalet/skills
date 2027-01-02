@@ -38,6 +38,8 @@ codex plugin marketplace add mattpocock/skills
 codex plugin add mattpocock-skills@mattpocock
 ```
 
+To publish GitHub reviews, also install [`i-have-adhd`][adhd].
+
 Start a new Codex chat after installation.
 
 ## Choosing the next task
@@ -134,11 +136,12 @@ Each skill follows [Addy Osmani’s skill structure](https://github.com/addyosma
 | Used by | External skill | When it applies |
 | --- | --- | --- |
 | `$pr-review` | [`mattpocock-skills:code-review`][mattpocock] | **Required** for logic or behavior changes. Checks project standards and requested behavior independently. |
+| `$pr-review` | [`i-have-adhd`][adhd] | **Required** for the review body and inline comments when publishing with `--comment` or `--approve`. If unavailable, the review stays in chat. |
 | `$pr-review` | [`mattpocock-skills:grilling`][mattpocock] | Only for unresolved design decisions that could affect the verdict or fix. |
 | `$pr-review` | [`mattpocock-skills:wayfinder`][mattpocock] | Assesses whether expanding fixes should be split. If explicit invocation is required, you get a prompt to run it. |
 | `$pr-review` | [`impeccable`](https://github.com/pbakaus/impeccable#installation) | Optional for UI reviews. |
 | `$pr-review`, `$report-issue` | [`humanizer`](https://github.com/blader/humanizer#codex) | Optional for reviewing prose and polishing issue drafts. |
-| `$report-issue` | [`i-have-adhd`](https://github.com/ayghri/i-have-adhd/blob/main/INSTALL.md) | Optional for concise, numbered reproduction steps. |
+| `$report-issue` | [`i-have-adhd`][adhd] | Optional for concise, numbered reproduction steps. |
 
 If either writing skill is missing, `$report-issue` tells you and continues with the bundled template.
 
@@ -149,5 +152,6 @@ If either writing skill is missing, `$report-issue` tells you and continues with
 [issue]: plugins/raphael-balet/skills/report-issue/SKILL.md
 [conflicts]: plugins/raphael-balet/skills/fix-merge-conflicts/SKILL.md
 [review]: plugins/raphael-balet/skills/pr-review/SKILL.md
+[adhd]: https://github.com/ayghri/i-have-adhd/blob/main/INSTALL.md
 [template]: plugins/raphael-balet/skills/report-issue/assets/issue-template.md
 [mattpocock]: https://github.com/mattpocock/skills
